@@ -61,8 +61,13 @@ struct AppConfig: Codable {
 final class ConfigStore {
     static let shared = ConfigStore()
 
+    #if DESKTOP_4K
+    private static let folder = "UUDisplay4K"
+    #else
+    private static let folder = "UUDisplay"
+    #endif
     static let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        .appendingPathComponent("UUDisplay", isDirectory: true)
+        .appendingPathComponent(folder, isDirectory: true)
     private let url = ConfigStore.dir.appendingPathComponent("config.json")
 
     var config: AppConfig {

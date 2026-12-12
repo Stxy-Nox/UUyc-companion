@@ -1,3 +1,7 @@
+> **Mac mini 定制版** · [UU Companion 4K 构建、切换及恢复远程声音说明](Desktop4K/README.md)
+>
+> 下文为原版使用说明。定制版与原版分开构建和安装。
+
 <div align="center">
 
 <img src="Assets/AppIcon/AppIcon-1024.png" width="128" alt="UU远程伴侣图标">

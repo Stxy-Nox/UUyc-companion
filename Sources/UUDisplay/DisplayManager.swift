@@ -48,6 +48,8 @@ final class DisplayManager {
 
     private static let markerURL = ConfigStore.dir.appendingPathComponent("session.json")
 
+    var ownedDisplayID: CGDirectDisplayID? { vd?.displayID }
+    var creationFailed: Bool { failedCfg != nil }
     var isActive: Bool { vd != nil }
     var physicalOff: Bool { PhysicalDisplays.pending != nil }
 
@@ -283,15 +285,19 @@ final class DisplayManager {
         // 每次随机序列号：与残留虚拟屏同序列号时 CGVirtualDisplay 会返回 nil
         desc.serialNum = UInt32.random(in: 1...0xFFFF_FFF0)
 
+        let settings = CGVirtualDisplaySettings()
+        settings.hiDPI = cfg.hiDPI
+        let mw = cfg.hiDPI ? w / 2 : w, mh = cfg.hiDPI ? h / 2 : h
+        guard let mode = CGVirtualDisplayMode(width: UInt(mw), height: UInt(mh), refreshRate: 60) else {
+            Log.info("❌ 无法初始化虚拟屏显示模式")
+            return false
+        }
+        settings.modes = [mode]
         let created: CGVirtualDisplay? = autoreleasepool { CGVirtualDisplay(descriptor: desc) }
         guard let display = created else {
             Log.info("❌ 创建虚拟屏失败（CGVirtualDisplay 返回 nil）")
             return false
         }
-        let settings = CGVirtualDisplaySettings()
-        settings.hiDPI = cfg.hiDPI
-        let mw = cfg.hiDPI ? w / 2 : w, mh = cfg.hiDPI ? h / 2 : h
-        settings.modes = [CGVirtualDisplayMode(width: UInt(mw), height: UInt(mh), refreshRate: 60)]
         guard autoreleasepool(invoking: { display.apply(settings) }) else {
             Log.info("❌ 虚拟屏 applySettings 失败，稳定后释放")
             bornAt[display.displayID] = Date()

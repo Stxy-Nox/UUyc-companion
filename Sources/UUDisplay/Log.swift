@@ -2,8 +2,13 @@
 import Foundation
 
 enum Log {
+    #if DESKTOP_4K
+    private static let filename = "UUDisplay4K.log"
+    #else
+    private static let filename = "UUDisplay.log"
+    #endif
     private static let url = FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask)[0]
-        .appendingPathComponent("Logs/UUDisplay.log")
+        .appendingPathComponent("Logs").appendingPathComponent(filename)
     private static let fmt: DateFormatter = {
         let f = DateFormatter()
         f.dateFormat = "yyyy-MM-dd HH:mm:ss.SSS"

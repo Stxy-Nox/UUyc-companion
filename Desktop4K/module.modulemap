@@ -1,0 +1,4 @@
+module CGVirtualDisplayBridge {
+    header "../Sources/CGVirtualDisplayBridge/include/CGVirtualDisplay.h"
+    export *
+}
